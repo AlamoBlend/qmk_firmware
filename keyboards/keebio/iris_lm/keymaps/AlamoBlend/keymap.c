@@ -63,3 +63,23 @@ layer_state_t layer_state_set_user(layer_state_t state) {
     }
     return state;
 }
+
+// On Lower and Raise, turn off the keys that have no mapping on that layer.
+// Mapped keys and the underglow keep the layer color set above.
+bool rgb_matrix_indicators_user(void) {
+    uint8_t layer = get_highest_layer(layer_state);
+    if (layer != _LOWER && layer != _RAISE) {
+        return false;
+    }
+
+    for (uint8_t row = 0; row < MATRIX_ROWS; row++) {
+        for (uint8_t col = 0; col < MATRIX_COLS; col++) {
+            uint8_t led = g_led_config.matrix_co[row][col];
+            // KC_NO (XXXXXXX) and KC_TRNS (_______) are the two lowest keycodes.
+            if (led != NO_LED && keymap_key_to_keycode(layer, (keypos_t){.row = row, .col = col}) <= KC_TRNS) {
+                rgb_matrix_set_color(led, 0, 0, 0);
+            }
+        }
+    }
+    return false;
+}
