@@ -119,7 +119,7 @@ static hsv_t key_color(uint8_t layer, keypos_t pos, uint8_t val) {
 
     if (layer == _GAMING) {
         bool bright = mapped != KC_TRNS || active == KC_W || active == KC_A || active == KC_S || active == KC_D;
-        return (hsv_t){HUE_SYSTEM, 255, bright ? val : val / 6};
+        return (hsv_t){HUE_SYSTEM, 255, bright ? val : val / 4};
     }
     // Unmapped here: off, unless a modifier shows through, since that is still useful.
     if (mapped <= KC_TRNS && !(mapped == KC_TRNS && IS_MODIFIER_KEYCODE(active))) return (hsv_t){0, 0, 0};
